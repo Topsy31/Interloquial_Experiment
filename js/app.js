@@ -5,7 +5,7 @@
 // Application configuration
 const CONFIG = {
     // Contact email for GDPR queries (update this)
-    contactEmail: 'experiment@example.com',
+    contactEmail: 'experiment@interloquial.com',
 
     // Sample article URL (can be changed after testing)
     sampleArticleUrl: 'https://www.cats.org.uk/cats-blog/keeping-your-cat-safe-in-winter',
