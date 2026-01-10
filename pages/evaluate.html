@@ -384,9 +384,11 @@ By following these simple tips, you can help ensure your cat stays happy and hea
             // Try to save to Supabase
             const participantId = sessionStorage.getItem('participantId');
             if (participantId) {
+                // Remove 'step' field as it's not in the database schema
+                const { step, ...dbResponse } = response;
                 const { data, error } = await saveResponse({
                     participant_id: participantId,
-                    ...response
+                    ...dbResponse
                 });
                 if (error) {
                     console.log('Could not save response to Supabase:', error);
