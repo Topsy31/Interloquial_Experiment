@@ -225,6 +225,110 @@ def plot_category_comparison(responses: pd.DataFrame, save_path: str = None):
     return fig
 
 
+def plot_efficiency_comparison(responses: pd.DataFrame, outputs: pd.DataFrame, save_path: str = None):
+    """Create a bar chart comparing efficiency (quality per token) by style."""
+    efficiency_results = token_efficiency_analysis(responses, outputs)
+
+    if 'error' in efficiency_results:
+        print(f"Cannot create efficiency plot: {efficiency_results['error']}")
+        return None
+
+    styles = ['minimal', 'instruction', 'interloquial']
+    efficiencies = []
+    qualities = []
+    tokens = []
+
+    for style in styles:
+        data = efficiency_results.get(style, {})
+        if 'error' not in data:
+            efficiencies.append(data['efficiency'])
+            qualities.append(data['mean_quality'])
+            tokens.append(data['total_tokens'])
+        else:
+            efficiencies.append(0)
+            qualities.append(0)
+            tokens.append(0)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    # Plot 1: Token usage
+    axes[0].bar(styles, tokens, color=['#ef4444', '#3b82f6', '#22c55e'])
+    axes[0].set_xlabel('Prompting Style')
+    axes[0].set_ylabel('Total Tokens')
+    axes[0].set_title('Token Usage by Style')
+    axes[0].set_xticklabels(['Minimal', 'Instruction', 'Interloquial'])
+
+    # Plot 2: Quality scores
+    axes[1].bar(styles, qualities, color=['#ef4444', '#3b82f6', '#22c55e'])
+    axes[1].set_xlabel('Prompting Style')
+    axes[1].set_ylabel('Mean Quality Score')
+    axes[1].set_title('Quality by Style')
+    axes[1].set_xticklabels(['Minimal', 'Instruction', 'Interloquial'])
+    axes[1].set_ylim(1, 5)
+
+    # Plot 3: Efficiency
+    axes[2].bar(styles, efficiencies, color=['#ef4444', '#3b82f6', '#22c55e'])
+    axes[2].set_xlabel('Prompting Style')
+    axes[2].set_ylabel('Quality per 1000 Tokens')
+    axes[2].set_title('Efficiency by Style')
+    axes[2].set_xticklabels(['Minimal', 'Instruction', 'Interloquial'])
+
+    plt.tight_layout()
+
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        print(f"Saved plot to {save_path}")
+
+    return fig
+
+
+def token_efficiency_analysis(responses: pd.DataFrame, outputs: pd.DataFrame) -> dict:
+    """
+    Analyse efficiency: quality per token used.
+
+    Efficiency = Mean Quality Score / Total Tokens (input + output)
+    Higher efficiency = better quality for fewer tokens.
+    """
+    results = {}
+
+    if len(outputs) == 0 or 'token_count_input' not in outputs.columns:
+        return {'error': 'No token data available in outputs table'}
+
+    # Calculate mean scores by style
+    style_scores = responses.groupby('style')['overall_score'].mean()
+
+    # Calculate total tokens by style
+    for style in ['minimal', 'instruction', 'interloquial']:
+        style_outputs = outputs[outputs['style'] == style]
+
+        if len(style_outputs) == 0:
+            results[style] = {'error': 'No output data'}
+            continue
+
+        total_input = style_outputs['token_count_input'].sum()
+        total_output = style_outputs['token_count_output'].sum()
+        total_tokens = total_input + total_output
+        iterations = style_outputs['iterations'].sum()
+        rework = style_outputs['rework_count'].sum()
+
+        mean_score = style_scores.get(style, 0)
+
+        # Efficiency: quality per 1000 tokens
+        efficiency = (mean_score / total_tokens * 1000) if total_tokens > 0 else 0
+
+        results[style] = {
+            'token_count_input': int(total_input) if pd.notna(total_input) else 0,
+            'token_count_output': int(total_output) if pd.notna(total_output) else 0,
+            'total_tokens': int(total_tokens) if pd.notna(total_tokens) else 0,
+            'iterations': int(iterations) if pd.notna(iterations) else 0,
+            'rework_count': int(rework) if pd.notna(rework) else 0,
+            'mean_quality': round(mean_score, 2),
+            'efficiency': round(efficiency, 4)
+        }
+
+    return results
+
+
 def generate_report(responses: pd.DataFrame, outputs: pd.DataFrame) -> str:
     """Generate a text report of the analysis."""
     report = []
@@ -280,6 +384,46 @@ def generate_report(responses: pd.DataFrame, outputs: pd.DataFrame) -> str:
         report.append(f"  Means: {data['means']}")
         report.append(f"  p-value: {data['p_value']}")
         report.append(f"  Significant: {data['significant']}")
+
+    # Token efficiency analysis
+    report.append("")
+    report.append("-" * 60)
+    report.append("TOKEN EFFICIENCY ANALYSIS")
+    report.append("-" * 60)
+    efficiency_results = token_efficiency_analysis(responses, outputs)
+
+    if 'error' in efficiency_results:
+        report.append(f"\n{efficiency_results['error']}")
+    else:
+        report.append("\nTokens used per style (across all 3 categories):")
+        report.append("")
+        report.append(f"{'Style':<15} {'Input':<10} {'Output':<10} {'Total':<10} {'Iters':<8} {'Rework':<8}")
+        report.append("-" * 60)
+
+        for style in ['minimal', 'instruction', 'interloquial']:
+            data = efficiency_results.get(style, {})
+            if 'error' in data:
+                report.append(f"{style:<15} {data['error']}")
+            else:
+                report.append(f"{style:<15} {data['token_count_input']:<10} {data['token_count_output']:<10} {data['total_tokens']:<10} {data['iterations']:<8} {data['rework_count']:<8}")
+
+        report.append("")
+        report.append("Efficiency (Quality per 1000 tokens):")
+        report.append("")
+        report.append(f"{'Style':<15} {'Mean Quality':<15} {'Total Tokens':<15} {'Efficiency':<15}")
+        report.append("-" * 60)
+
+        for style in ['minimal', 'instruction', 'interloquial']:
+            data = efficiency_results.get(style, {})
+            if 'error' not in data:
+                report.append(f"{style:<15} {data['mean_quality']:<15} {data['total_tokens']:<15} {data['efficiency']:<15}")
+
+        # Find most efficient
+        valid_styles = {k: v for k, v in efficiency_results.items() if 'error' not in v and v['efficiency'] > 0}
+        if valid_styles:
+            most_efficient = max(valid_styles, key=lambda x: valid_styles[x]['efficiency'])
+            report.append(f"\nMost efficient style: {most_efficient.upper()}")
+            report.append(f"(Highest quality-to-token ratio)")
 
     # Conclusion
     report.append("")
@@ -340,6 +484,7 @@ def main():
     # Generate plots
     plot_overall_comparison(responses, 'overall_comparison.png')
     plot_category_comparison(responses, 'category_comparison.png')
+    plot_efficiency_comparison(responses, outputs, 'efficiency_comparison.png')
     print("Plots saved.")
 
 
