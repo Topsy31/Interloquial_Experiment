@@ -218,13 +218,21 @@
             if (!error && data) {
                 sessionStorage.setItem('participantId', data.id);
                 console.log('Participant ID saved:', data.id);
+                // Navigate to instructions on success
+                window.location.href = 'instructions.html';
             } else if (error) {
                 console.error('SUPABASE ERROR:', error);
-                alert('Error saving to database: ' + JSON.stringify(error));
+                alert('Error saving to database: ' + JSON.stringify(error) + '\n\nCheck console for details. Page will stay here for 30 seconds.');
+                // Wait 30 seconds before navigating so error can be inspected
+                await new Promise(resolve => setTimeout(resolve, 30000));
+                window.location.href = 'instructions.html';
+            } else {
+                // No error but no data - shouldn't happen
+                console.error('No data and no error - unexpected state');
+                alert('Unexpected state - no data returned. Check console.');
+                await new Promise(resolve => setTimeout(resolve, 30000));
+                window.location.href = 'instructions.html';
             }
-
-            // Navigate to instructions
-            window.location.href = 'instructions.html';
         }
 
         // Generate randomised style order for the 9 evaluations
