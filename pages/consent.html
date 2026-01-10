@@ -213,12 +213,14 @@
             sessionStorage.setItem('responses', '[]');
 
             // Try to save to Supabase
+            console.log('Attempting to save participant to Supabase...');
             const { data, error } = await saveParticipant(participantData);
             if (!error && data) {
                 sessionStorage.setItem('participantId', data.id);
                 console.log('Participant ID saved:', data.id);
             } else if (error) {
-                console.log('Could not save to Supabase:', error);
+                console.error('SUPABASE ERROR:', error);
+                alert('Error saving to database: ' + JSON.stringify(error));
             }
 
             // Navigate to instructions
