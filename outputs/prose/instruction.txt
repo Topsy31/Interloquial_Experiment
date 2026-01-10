@@ -1,8 +1,24 @@
-[PLACEHOLDER - Style B (Instruction-heavy) Poem]
+Feline Grace
 
-This poem will be created using the instruction-heavy prompting style,
-with specific requirements for word count, meter, rhyme scheme,
-metaphors, and structure.
+  A velvet shadow wandering the room,
+  Illuminating eyes dispel the night,
+  A whisper elegantly parting gloom,
+  Filling my heart with radiant delight.
 
-The actual output will replace this placeholder after the controlled
-experiment is conducted.
+  Her fur, a silken, luminescent stream,
+  Each step epitomizing dancer's grace,
+  She settles, purring comfortable in dream,
+  Her warmth suffusing all this quiet space.
+
+  Those amber depths concealing mysteries,
+  The sphinx comprehending what none can see,
+  She vigilantly guards my reveries,
+  Remaining wild and gloriously free.
+
+  Her whiskers sensing oscillations near,
+  Now curling on my comfortable lap,
+  This creature offers comfort, ever dear,
+  Surrendering unto her tranquil nap.
+
+  This treasured cat accompanying me,
+  My ever-faithful friend through eternity.
