@@ -8,11 +8,11 @@
  */
 
 // Configuration - Replace these with your Supabase credentials
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://vafqkfvhkbmeuhpnkydb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_a_I26rHDn2MhjiEKCRy32A_PvEat66u';
 
 // Check if Supabase is configured
-const isConfigured = SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+const isConfigured = SUPABASE_URL !== 'sb_publishable_a_I26rHDn2MhjiEKCRy32A_PvEat66u' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
 
 // Initialize Supabase client (only if configured)
 let supabaseClient = null;
