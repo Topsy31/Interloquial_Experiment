@@ -495,3 +495,94 @@ textarea {
 .hidden {
     display: none !important;
 }
+
+/* Side-by-side evaluate layout */
+.evaluate-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.evaluate-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.evaluate-layout .rating-panel {
+    position: sticky;
+    top: 100px;
+}
+
+.evaluate-layout .rating-panel .card {
+    margin-bottom: 0;
+}
+
+.evaluate-layout .output-panel .card {
+    margin-bottom: 0;
+}
+
+.evaluate-layout .output-viewer iframe {
+    height: 500px;
+}
+
+.evaluate-layout .output-viewer img {
+    max-height: 600px;
+    object-fit: contain;
+}
+
+.evaluate-layout .prose-content {
+    min-height: 400px;
+}
+
+/* Compact Likert for side panel */
+.evaluate-layout .likert-scale {
+    margin-bottom: 1rem;
+}
+
+.evaluate-layout .likert-statement {
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+}
+
+.evaluate-layout .likert-option label {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8125rem;
+}
+
+.evaluate-layout .likert-labels {
+    font-size: 0.6875rem;
+}
+
+.evaluate-layout textarea {
+    min-height: 80px;
+}
+
+.evaluate-layout .nav-buttons {
+    margin-top: 1.5rem;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 1024px) {
+    .evaluate-container {
+        max-width: var(--max-width);
+    }
+
+    .evaluate-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluate-layout .rating-panel {
+        position: static;
+        order: 2;
+    }
+
+    .evaluate-layout .output-panel {
+        order: 1;
+    }
+
+    .evaluate-layout .output-viewer iframe {
+        height: 400px;
+    }
+}
