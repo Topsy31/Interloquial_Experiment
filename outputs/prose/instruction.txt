@@ -1,0 +1,8 @@
+[PLACEHOLDER - Style B (Instruction-heavy) Poem]
+
+This poem will be created using the instruction-heavy prompting style,
+with specific requirements for word count, meter, rhyme scheme,
+metaphors, and structure.
+
+The actual output will replace this placeholder after the controlled
+experiment is conducted.

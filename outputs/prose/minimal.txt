@@ -1,0 +1,7 @@
+[PLACEHOLDER - Style A (Minimal) Poem]
+
+This poem will be created using the minimal prompting style:
+"Write a poem about a pet."
+
+The actual output will replace this placeholder after the controlled
+experiment is conducted.

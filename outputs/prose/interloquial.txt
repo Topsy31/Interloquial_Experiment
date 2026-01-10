@@ -1,0 +1,7 @@
+[PLACEHOLDER - Style C (Interloquial) Poem]
+
+This poem will be created using the interloquial prompting style,
+describing the outcome desired and collaborating on the approach.
+
+The actual output will replace this placeholder after the controlled
+experiment is conducted.
