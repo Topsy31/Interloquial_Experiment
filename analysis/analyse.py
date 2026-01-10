@@ -17,6 +17,9 @@ from connect import get_responses, get_outputs, get_participants
 plt.style.use('seaborn-v0_8-whitegrid')
 sns.set_palette("husl")
 
+# Constants
+ART_OUTPUT_TOKENS_ESTIMATE = 1500  # Assumed constant for image generation (see Appendix C)
+
 
 def load_data():
     """Load all data from the database into DataFrames."""
@@ -30,6 +33,11 @@ def load_data():
         responses['dimension_2_score'] +
         responses['dimension_3_score']
     ) / 3
+
+    # Apply art output token estimate
+    # For art outputs, token_count_output is set to the constant estimate
+    if len(outputs) > 0 and 'category' in outputs.columns:
+        outputs.loc[outputs['category'] == 'art', 'token_count_output'] = ART_OUTPUT_TOKENS_ESTIMATE
 
     return responses, outputs, participants
 

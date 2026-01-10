@@ -563,6 +563,7 @@ For H₁ to be supported, Style C should show:
 - Interloquial prompts request planning, adding iterations by design
 - Familiarity with tasks may improve across tests despite waiting period
 - Art generation may have different token dynamics than text generation
+- **Art output tokens are estimated** — Image generation APIs do not report output tokens; a constant value of 1,500 tokens is assumed for all art outputs (see Appendix C)
 
 ### How to Strengthen
 
@@ -643,6 +644,38 @@ All quality dimensions use a 5-point Likert scale:
 - "The visual elements are well-arranged" (Composition)
 - "The image is visually appealing" (Aesthetics)
 - "The image effectively conveys the intended message" (Relevance)
+
+---
+
+## Appendix C: Art Output Token Estimation
+
+### The Challenge
+
+Image generation APIs (such as ChatGPT/DALL-E) do not report output token counts in the same way text generation does. This creates a measurement challenge when comparing efficiency across categories.
+
+### Assumed Value
+
+For this experiment, **all art outputs are assigned a constant output token count of 1,500 tokens**.
+
+### Justification
+
+1. **Consistent generation parameters** — All images were generated at the same resolution using the same model, so computational cost is approximately equal.
+
+2. **Focus on input variation** — The hypothesis tests whether *input* prompting style affects quality. Output cost is constant across styles, so it doesn't affect the comparative analysis.
+
+3. **Conservative estimate** — 1,500 tokens is a reasonable proxy for a single image generation, based on typical API pricing equivalencies.
+
+### Impact on Analysis
+
+- The art category's total token counts will be: `input_tokens + 1500`
+- When comparing across categories, this assumption means art efficiency scores are directly comparable to text-based categories
+- The key comparative metric (style vs style within art) remains valid since the constant applies equally to all three styles
+
+### Alternative Approaches Considered
+
+- **Omit output tokens entirely for art** — Would make cross-category comparison difficult
+- **Use API cost as proxy** — Not all APIs report this consistently
+- **Use "generations" instead of tokens** — Chosen approach uses token equivalent for consistency
 
 ---
 

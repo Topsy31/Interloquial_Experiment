@@ -19,12 +19,14 @@ CREATE TABLE IF NOT EXISTS participants (
 );
 
 -- Outputs table (the 9 AI-generated outputs to be evaluated)
+-- NOTE: For art outputs, token_count_output should be set to 1500 (estimated constant)
+-- See experiment protocol Appendix C for justification
 CREATE TABLE IF NOT EXISTS outputs (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     category TEXT NOT NULL CHECK (category IN ('app', 'prose', 'art')),
     style TEXT NOT NULL CHECK (style IN ('minimal', 'instruction', 'interloquial')),
     token_count_input INTEGER,
-    token_count_output INTEGER,
+    token_count_output INTEGER,  -- For art: use 1500 as constant estimate
     iterations INTEGER,
     rework_count INTEGER,
     content_url TEXT,
