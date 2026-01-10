@@ -327,9 +327,21 @@ By following these simple tips, you can help ensure your cat stays happy and hea
         // Load source code for app
         async function loadSourceCode(style) {
             try {
-                const response = await fetch(`../outputs/app-${style}/script.js`);
-                const code = await response.text();
-                document.getElementById('source-code').textContent = code;
+                // Try to load separate script.js first
+                let response = await fetch(`../outputs/app-${style}/script.js`);
+                if (response.ok) {
+                    const code = await response.text();
+                    document.getElementById('source-code').textContent = code;
+                } else {
+                    // Fall back to showing the full index.html (inline apps)
+                    response = await fetch(`../outputs/app-${style}/index.html`);
+                    if (response.ok) {
+                        const html = await response.text();
+                        document.getElementById('source-code').textContent = html;
+                    } else {
+                        document.getElementById('source-code').textContent = '// Source code not available';
+                    }
+                }
             } catch (e) {
                 document.getElementById('source-code').textContent = '// Source code not available';
             }

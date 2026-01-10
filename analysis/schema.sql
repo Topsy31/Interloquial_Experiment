@@ -71,6 +71,17 @@ CREATE POLICY "Allow anonymous insert on responses"
     TO anon
     WITH CHECK (true);
 
+-- Allow SELECT on participants and responses (needed for INSERT...RETURNING)
+CREATE POLICY "Allow anonymous select on participants"
+    ON participants FOR SELECT
+    TO anon
+    USING (true);
+
+CREATE POLICY "Allow anonymous select on responses"
+    ON responses FOR SELECT
+    TO anon
+    USING (true);
+
 -- Allow reading outputs (they're public content)
 CREATE POLICY "Allow public read on outputs"
     ON outputs FOR SELECT
