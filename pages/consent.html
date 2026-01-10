@@ -207,25 +207,18 @@
                 withdrawn: false
             };
 
-            // Store in session for now (will save to Supabase when configured)
+            // Store in session for now
             sessionStorage.setItem('participant', JSON.stringify(participantData));
             sessionStorage.setItem('currentStep', '0');
+            sessionStorage.setItem('responses', '[]');
 
-            // Try to save to Supabase if configured
-            if (typeof supabaseClient !== 'undefined' && supabaseClient) {
-                try {
-                    const { data, error } = await supabaseClient
-                        .from('participants')
-                        .insert([participantData])
-                        .select()
-                        .single();
-
-                    if (!error && data) {
-                        sessionStorage.setItem('participantId', data.id);
-                    }
-                } catch (e) {
-                    console.log('Supabase not configured, using local storage only');
-                }
+            // Try to save to Supabase
+            const { data, error } = await saveParticipant(participantData);
+            if (!error && data) {
+                sessionStorage.setItem('participantId', data.id);
+                console.log('Participant ID saved:', data.id);
+            } else if (error) {
+                console.log('Could not save to Supabase:', error);
             }
 
             // Navigate to instructions

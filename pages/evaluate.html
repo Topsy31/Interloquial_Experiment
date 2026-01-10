@@ -382,18 +382,17 @@ By following these simple tips, you can help ensure your cat stays happy and hea
             sessionStorage.setItem('responses', JSON.stringify(responses));
 
             // Try to save to Supabase
-            if (typeof supabaseClient !== 'undefined' && supabaseClient) {
-                const participantId = sessionStorage.getItem('participantId');
-                if (participantId) {
-                    try {
-                        await supabaseClient.from('responses').upsert({
-                            participant_id: participantId,
-                            ...response
-                        });
-                    } catch (e) {
-                        console.log('Could not save to Supabase');
-                    }
+            const participantId = sessionStorage.getItem('participantId');
+            if (participantId) {
+                const { data, error } = await saveResponse({
+                    participant_id: participantId,
+                    ...response
+                });
+                if (error) {
+                    console.log('Could not save response to Supabase:', error);
                 }
+            } else {
+                console.log('No participant ID, response stored locally only');
             }
 
             // Move to next step
