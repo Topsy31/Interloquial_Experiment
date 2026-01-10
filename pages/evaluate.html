@@ -155,10 +155,6 @@
                         <div class="output-viewer">
                             <iframe id="app-iframe" src="" title="Reading Time Estimator"></iframe>
                         </div>
-                        <details style="margin-top: 1rem;">
-                            <summary style="cursor: pointer; color: var(--primary-color);">View Source Code</summary>
-                            <pre id="source-code" style="background: var(--background); padding: 1rem; overflow-x: auto; font-size: 0.875rem; margin-top: 0.5rem; border-radius: var(--radius);"></pre>
-                        </details>
                     </div>
 
                     <!-- Prose Viewer -->
@@ -187,7 +183,7 @@
             app: [
                 "This app works as I would expect it to",
                 "The visual design is professional and polished",
-                "The underlying code appears well-structured"
+                "The app feels responsive and well-made"
             ],
             prose: [
                 "The meaning and message are clear",
@@ -285,8 +281,6 @@ By following these simple tips, you can help ensure your cat stays happy and hea
                 document.getElementById('app-viewer').classList.remove('hidden');
                 document.getElementById('sample-article').textContent = sampleArticle;
                 document.getElementById('app-iframe').src = `../outputs/app-${output.style}/index.html`;
-                // Load source code
-                loadSourceCode(output.style);
             } else if (category === 'prose') {
                 document.getElementById('prose-viewer').classList.remove('hidden');
                 loadProseContent(output.style);
@@ -327,29 +321,6 @@ By following these simple tips, you can help ensure your cat stays happy and hea
                 document.getElementById('prose-content').textContent = text;
             } catch (e) {
                 document.getElementById('prose-content').textContent = '[Prose content not yet available. Please check back later.]';
-            }
-        }
-
-        // Load source code for app
-        async function loadSourceCode(style) {
-            try {
-                // Try to load separate script.js first
-                let response = await fetch(`../outputs/app-${style}/script.js`);
-                if (response.ok) {
-                    const code = await response.text();
-                    document.getElementById('source-code').textContent = code;
-                } else {
-                    // Fall back to showing the full index.html (inline apps)
-                    response = await fetch(`../outputs/app-${style}/index.html`);
-                    if (response.ok) {
-                        const html = await response.text();
-                        document.getElementById('source-code').textContent = html;
-                    } else {
-                        document.getElementById('source-code').textContent = '// Source code not available';
-                    }
-                }
-            } catch (e) {
-                document.getElementById('source-code').textContent = '// Source code not available';
             }
         }
 
