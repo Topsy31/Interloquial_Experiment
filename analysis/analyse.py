@@ -27,6 +27,22 @@ def load_data():
     outputs = pd.DataFrame(get_outputs())
     participants = pd.DataFrame(get_participants())
 
+    # Debug: show what we received
+    print(f"Responses shape: {responses.shape}")
+    print(f"Response columns: {list(responses.columns) if len(responses) > 0 else 'No data'}")
+
+    if len(responses) == 0:
+        print("WARNING: No responses found in database.")
+        return responses, outputs, participants
+
+    # Verify required columns exist
+    required_cols = ['dimension_1_score', 'dimension_2_score', 'dimension_3_score']
+    missing_cols = [col for col in required_cols if col not in responses.columns]
+    if missing_cols:
+        print(f"ERROR: Missing columns in responses: {missing_cols}")
+        print(f"Available columns: {list(responses.columns)}")
+        return responses, outputs, participants
+
     # Calculate overall score for each response
     responses['overall_score'] = (
         responses['dimension_1_score'] +
@@ -301,6 +317,12 @@ def main():
 
     if len(responses) == 0:
         print("No responses found in database. Exiting.")
+        print("\nTo test, you need to complete at least one full experiment run.")
+        print("Visit your GitHub Pages site and submit ratings for all 9 outputs.")
+        return
+
+    if 'overall_score' not in responses.columns:
+        print("Could not calculate overall scores. Check data integrity.")
         return
 
     print(f"Loaded {len(responses)} responses from {len(participants)} participants")
