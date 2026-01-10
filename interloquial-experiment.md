@@ -319,16 +319,16 @@ For each test, save:
 ### App Results
 
 #### Style A: Minimal
-**Date/Time:** _______________
+**Date/Time:** 10/01/2026_______________
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 16 |
+| Output tokens | 1100 |
+| Total tokens | 1116 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -338,16 +338,16 @@ For each test, save:
 - Code quality: ___
 
 #### Style B: Instruction-Heavy
-**Date/Time:** _______________
+**Date/Time:** 10/01/2026_______________
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 240 |
+| Output tokens | 1300 |
+| Total tokens | 1540 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -357,16 +357,16 @@ For each test, save:
 - Code quality: ___
 
 #### Style C: Interloquial
-**Date/Time:** _______________
+**Date/Time:** 10/01/2026_______________
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 180 |
+| Output tokens | 2500 |
+| Total tokens | 2680 |
+| Iterations | 2 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -384,12 +384,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 8 |
+| Output tokens | 125 |
+| Total tokens | 133 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -403,12 +403,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 73 |
+| Output tokens | 260 |
+| Total tokens | 333 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -422,12 +422,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 105 |
+| Output tokens | 683 |
+| Total tokens | 788 |
+| Iterations | 2 |
+| Rework messages | 0 |
+| Refinement messages | 1 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -445,12 +445,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 10 |
+| Output tokens | 1500 |
+| Total tokens | 1510 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -464,12 +464,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 140 |
+| Output tokens | 1500 |
+| Total tokens | 1640 |
+| Iterations | 1 |
+| Rework messages | 0 |
+| Refinement messages | 0 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
@@ -483,12 +483,12 @@ For each test, save:
 
 | Metric | Value |
 |--------|-------|
-| Input tokens | |
-| Output tokens | |
-| Total tokens | |
-| Iterations | |
-| Rework messages | |
-| Refinement messages | |
+| Input tokens | 99 |
+| Output tokens | 4880 |
+| Total tokens | 4979 |
+| Iterations | 3 |
+| Rework messages | 0 |
+| Refinement messages | 2 |
 | Time to completion | |
 
 **Success Criteria:** ___/5
