@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consent - Interloquial Experiment</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Interloquial Prompting Experiment</h1>
+        <p class="subtitle">Participant Consent Form</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Information & Consent</h2>
+            <p>Please read the following information carefully before deciding whether to participate.</p>
+
+            <div class="consent-section">
+                <h4>Purpose of the Experiment</h4>
+                <p>This research investigates whether different prompting styles (how we communicate with AI systems) affect the quality of their outputs. Your evaluations will help determine if certain approaches produce better results.</p>
+            </div>
+
+            <div class="consent-section">
+                <h4>What You Will Do</h4>
+                <p>You will evaluate 9 AI-generated outputs across three categories (web application, written prose, and illustration). For each output, you will rate it on quality dimensions using a simple scale and optionally provide written feedback.</p>
+            </div>
+
+            <div class="consent-section">
+                <h4>Data Collection</h4>
+                <p>We collect the following data:</p>
+                <ul>
+                    <li>Your quality ratings for each output (required)</li>
+                    <li>Any written feedback you provide (optional)</li>
+                    <li>Contact details if you choose to provide them (optional)</li>
+                    <li>A pseudonym to identify your responses</li>
+                </ul>
+            </div>
+
+            <div class="consent-section">
+                <h4>How Your Data Will Be Used</h4>
+                <p>Your responses will be analysed to test hypotheses about prompting effectiveness. Results may be published in a book or research paper. Individual responses will be anonymised in any publication.</p>
+            </div>
+
+            <div class="consent-section">
+                <h4>Your Rights (GDPR)</h4>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Withdraw from the study at any time without giving a reason</li>
+                    <li>Request access to your personal data</li>
+                    <li>Request correction or deletion of your data</li>
+                    <li>Remain completely anonymous</li>
+                </ul>
+            </div>
+
+            <div class="consent-section">
+                <h4>Data Retention</h4>
+                <p>Your data will be retained for <strong>2 years after publication</strong> of the research findings, then securely deleted.</p>
+            </div>
+
+            <div class="consent-section">
+                <h4>Important Notice</h4>
+                <p>This experiment is conducted by a <strong>private individual researcher</strong>, not a university or research institution. There is no institutional ethics board oversight. Your participation is entirely voluntary.</p>
+            </div>
+
+            <div class="consent-section">
+                <h4>Contact</h4>
+                <p>For questions about the research or to exercise your data rights, contact: <strong id="contact-email">[Contact email to be configured]</strong></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Your Details</h3>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="anonymous-mode" name="anonymous-mode">
+                    <label for="anonymous-mode">I prefer to remain anonymous</label>
+                </div>
+                <div class="anonymous-info" id="anonymous-info">
+                    If you choose to remain anonymous, we will generate a pseudonym for you. You can still participate fully, but we won't be able to contact you about the research.
+                </div>
+            </div>
+
+            <div id="contact-fields">
+                <div class="form-group">
+                    <label for="pseudonym">Display Name / Pseudonym</label>
+                    <input type="text" id="pseudonym" name="pseudonym" placeholder="How you'd like to be identified">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address (optional)</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com">
+                    <small style="color: var(--text-secondary);">Only used to contact you about this research if needed.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Consent</h3>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent-participation" name="consent-participation" required>
+                    <label for="consent-participation">
+                        I have read and understood the information above, and I voluntarily agree to participate in this experiment. <span class="checkbox-required">*</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent-data" name="consent-data" required>
+                    <label for="consent-data">
+                        I understand how my data will be collected, used, and stored, and I consent to this. <span class="checkbox-required">*</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent-marketing" name="consent-marketing">
+                    <label for="consent-marketing">
+                        I would like to be contacted about future research opportunities and related content. (Optional - this is separate from participation consent)
+                    </label>
+                </div>
+            </div>
+
+            <div id="consent-error" class="info-box warning hidden">
+                Please confirm both required consent checkboxes to continue.
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../index.html" class="btn btn-secondary">Back</a>
+            <button type="button" id="continue-btn" class="btn btn-primary" onclick="submitConsent()">Continue to Instructions</button>
+        </div>
+    </main>
+
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        // Toggle anonymous mode
+        const anonymousCheckbox = document.getElementById('anonymous-mode');
+        const contactFields = document.getElementById('contact-fields');
+        const anonymousInfo = document.getElementById('anonymous-info');
+
+        anonymousCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                contactFields.classList.add('hidden');
+                anonymousInfo.style.background = '#f0fdf4';
+                anonymousInfo.innerHTML = 'You will participate anonymously. A pseudonym will be generated for you.';
+            } else {
+                contactFields.classList.remove('hidden');
+                anonymousInfo.style.background = '#f0f9ff';
+                anonymousInfo.innerHTML = 'If you choose to remain anonymous, we will generate a pseudonym for you. You can still participate fully, but we won\'t be able to contact you about the research.';
+            }
+        });
+
+        // Generate random pseudonym
+        function generatePseudonym() {
+            const adjectives = ['Swift', 'Bright', 'Calm', 'Keen', 'Bold', 'Wise', 'Quick', 'Warm', 'Cool', 'Sharp'];
+            const nouns = ['Fox', 'Owl', 'Bear', 'Wolf', 'Hawk', 'Deer', 'Lynx', 'Crow', 'Hare', 'Seal'];
+            const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const noun = nouns[Math.floor(Math.random() * nouns.length)];
+            const num = Math.floor(Math.random() * 1000);
+            return `${adj}${noun}${num}`;
+        }
+
+        // Submit consent form
+        async function submitConsent() {
+            const consentParticipation = document.getElementById('consent-participation').checked;
+            const consentData = document.getElementById('consent-data').checked;
+            const consentMarketing = document.getElementById('consent-marketing').checked;
+            const isAnonymous = document.getElementById('anonymous-mode').checked;
+            const errorBox = document.getElementById('consent-error');
+
+            // Validate required consents
+            if (!consentParticipation || !consentData) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            // Get or generate pseudonym
+            let pseudonym = document.getElementById('pseudonym').value.trim();
+            if (isAnonymous || !pseudonym) {
+                pseudonym = generatePseudonym();
+            }
+
+            // Get email (only if not anonymous)
+            let email = null;
+            if (!isAnonymous) {
+                email = document.getElementById('email').value.trim() || null;
+            }
+
+            // Create participant data
+            const participantData = {
+                pseudonym: pseudonym,
+                email: email,
+                is_anonymous: isAnonymous,
+                consent_given: true,
+                marketing_consent: consentMarketing,
+                created_at: new Date().toISOString(),
+                style_order: generateStyleOrder(),
+                withdrawn: false
+            };
+
+            // Store in session for now (will save to Supabase when configured)
+            sessionStorage.setItem('participant', JSON.stringify(participantData));
+            sessionStorage.setItem('currentStep', '0');
+
+            // Try to save to Supabase if configured
+            if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('participants')
+                        .insert([participantData])
+                        .select()
+                        .single();
+
+                    if (!error && data) {
+                        sessionStorage.setItem('participantId', data.id);
+                    }
+                } catch (e) {
+                    console.log('Supabase not configured, using local storage only');
+                }
+            }
+
+            // Navigate to instructions
+            window.location.href = 'instructions.html';
+        }
+
+        // Generate randomised style order for the 9 evaluations
+        function generateStyleOrder() {
+            const styles = ['minimal', 'instruction', 'interloquial'];
+            const categories = ['app', 'prose', 'art'];
+
+            // Shuffle styles for each category position
+            const shuffledStyles = [...styles].sort(() => Math.random() - 0.5);
+
+            // Create evaluation order cycling through categories
+            // App1, Prose1, Art1, App2, Prose2, Art2, App3, Prose3, Art3
+            const order = [];
+            for (let round = 0; round < 3; round++) {
+                for (let catIdx = 0; catIdx < 3; catIdx++) {
+                    const styleIdx = (round + catIdx) % 3; // Rotate styles across categories
+                    order.push({
+                        category: categories[catIdx],
+                        style: shuffledStyles[styleIdx],
+                        displayLabel: `Output ${order.length + 1}`
+                    });
+                }
+            }
+
+            // Final shuffle to fully randomise
+            return order.sort(() => Math.random() - 0.5);
+        }
+    </script>
+</body>
+</html>

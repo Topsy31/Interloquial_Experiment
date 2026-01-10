@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete - Interloquial Experiment</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Interloquial Prompting Experiment</h1>
+        <p class="subtitle">Evaluation Complete</p>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%"></div>
+        </div>
+        <div class="progress-text">9 of 9 completed</div>
+    </div>
+
+    <main class="container">
+        <div class="card complete-message">
+            <div class="complete-icon">&#10004;</div>
+            <h2>Thank You!</h2>
+            <p>Your evaluation has been successfully submitted.</p>
+        </div>
+
+        <div class="card">
+            <h3>Your Contribution Matters</h3>
+            <p>Your responses will help us understand how different prompting approaches affect AI output quality. This research may contribute to improved human-AI collaboration practices.</p>
+
+            <div class="info-box success">
+                <strong>Participant ID:</strong> <span id="participant-pseudonym"></span><br>
+                <small>Save this if you wish to contact us about your data in the future.</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>What Happens Next</h3>
+            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                <li style="margin-bottom: 0.5rem;">Your responses will be analysed alongside other participants</li>
+                <li style="margin-bottom: 0.5rem;">Individual responses are anonymised in any publications</li>
+                <li style="margin-bottom: 0.5rem;">Results may be included in a book or research paper</li>
+                <li style="margin-bottom: 0.5rem;">Data will be retained for 2 years after publication</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Share This Experiment</h3>
+            <p>Know someone who might be interested in participating? Share the link:</p>
+            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                <input type="text" id="share-link" value="" readonly style="flex: 1;">
+                <button class="btn btn-secondary" onclick="copyShareLink()">Copy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Questions or Concerns?</h3>
+            <p>If you have any questions about the research, or wish to exercise your data rights (access, correction, or deletion), please contact:</p>
+            <p><strong id="contact-email">[Contact email to be configured]</strong></p>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../index.html" class="btn btn-secondary">Return to Home</a>
+        </div>
+    </main>
+
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        // Check if participant data exists and evaluation is complete
+        const participant = JSON.parse(sessionStorage.getItem('participant') || '{}');
+        const responses = JSON.parse(sessionStorage.getItem('responses') || '[]');
+
+        if (!participant.pseudonym || responses.length < 9) {
+            window.location.href = 'evaluate.html';
+        }
+
+        // Display participant pseudonym
+        document.getElementById('participant-pseudonym').textContent = participant.pseudonym;
+
+        // Set share link
+        const shareLink = window.location.origin + window.location.pathname.replace('/pages/complete.html', '/');
+        document.getElementById('share-link').value = shareLink;
+
+        // Mark participant as complete
+        async function markComplete() {
+            participant.completed_at = new Date().toISOString();
+            sessionStorage.setItem('participant', JSON.stringify(participant));
+
+            // Update in Supabase if configured
+            if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+                const participantId = sessionStorage.getItem('participantId');
+                if (participantId) {
+                    try {
+                        await supabaseClient
+                            .from('participants')
+                            .update({ completed_at: participant.completed_at })
+                            .eq('id', participantId);
+                    } catch (e) {
+                        console.log('Could not update completion status');
+                    }
+                }
+            }
+        }
+
+        markComplete();
+
+        // Copy share link
+        function copyShareLink() {
+            const input = document.getElementById('share-link');
+            input.select();
+            navigator.clipboard.writeText(input.value).then(() => {
+                const btn = input.nextElementSibling;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

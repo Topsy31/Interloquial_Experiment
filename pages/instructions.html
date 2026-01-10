@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions - Interloquial Experiment</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Interloquial Prompting Experiment</h1>
+        <p class="subtitle">How to Evaluate</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Instructions</h2>
+            <p>You will evaluate <strong>9 outputs</strong> that were created by AI using different prompting approaches. Your task is to rate the quality of each output.</p>
+
+            <div class="info-box info">
+                <strong>Important:</strong> You won't know which prompting style created each output. This helps ensure unbiased evaluation.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>The Three Categories</h3>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge app">App</span>
+                <p><strong>Reading Time Estimator</strong> - A web application where you paste text and see how long it will take to read. You'll interact with the app by pasting a provided sample article.</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge prose">Prose</span>
+                <p><strong>Pet Poem</strong> - A poem written about a pet. You'll read the poem and evaluate its quality.</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge art">Art</span>
+                <p><strong>Book Illustration</strong> - An illustration about social media's effect on young people, designed for a non-fiction book. You'll view the image and evaluate its quality.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>How to Rate</h3>
+            <p>For each output, you'll rate it on <strong>three quality dimensions</strong> using a 5-point scale:</p>
+
+            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                    <tr style="background: var(--background);">
+                        <th style="text-align: left; padding: 0.75rem; border-bottom: 2px solid var(--border-color);">Rating</th>
+                        <th style="text-align: left; padding: 0.75rem; border-bottom: 2px solid var(--border-color);">Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);"><strong>1</strong> - Strongly Disagree</td>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);">The statement does not apply at all</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);"><strong>2</strong> - Disagree</td>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);">The statement mostly does not apply</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);"><strong>3</strong> - Neutral</td>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);">Neither agree nor disagree</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);"><strong>4</strong> - Agree</td>
+                        <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-color);">The statement mostly applies</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem 0.75rem;"><strong>5</strong> - Strongly Agree</td>
+                        <td style="padding: 0.5rem 0.75rem;">The statement fully applies</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Quality Dimensions by Category</h3>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge app">App</span>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li><strong>Functionality:</strong> "This app works as I would expect it to"</li>
+                    <li><strong>Design:</strong> "The visual design is professional and polished"</li>
+                    <li><strong>Code Quality:</strong> "The underlying code appears well-structured"</li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge prose">Prose</span>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li><strong>Clarity:</strong> "The meaning and message are clear"</li>
+                    <li><strong>Engagement:</strong> "The writing holds my attention"</li>
+                    <li><strong>Style:</strong> "The writing style feels appropriate for the subject"</li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <span class="category-badge art">Art</span>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                    <li><strong>Composition:</strong> "The visual elements are well-arranged"</li>
+                    <li><strong>Aesthetics:</strong> "The image is visually appealing"</li>
+                    <li><strong>Relevance:</strong> "The image effectively conveys the intended message"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tips for Evaluation</h3>
+            <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                <li style="margin-bottom: 0.5rem;">Take your time with each output - there's no rush</li>
+                <li style="margin-bottom: 0.5rem;">Trust your first impression, but examine the output thoroughly</li>
+                <li style="margin-bottom: 0.5rem;">For apps, actually try using them with the provided sample text</li>
+                <li style="margin-bottom: 0.5rem;">Use the full range of the scale - not everything deserves a 5 or a 1</li>
+                <li style="margin-bottom: 0.5rem;">Your written feedback is optional but very valuable</li>
+            </ul>
+        </div>
+
+        <div class="info-box success">
+            <strong>Ready?</strong> You'll evaluate 9 outputs total. The order is randomised and categories are interleaved to help you evaluate each output independently.
+        </div>
+
+        <div class="nav-buttons">
+            <a href="consent.html" class="btn btn-secondary">Back</a>
+            <a href="evaluate.html" class="btn btn-primary">Start Evaluation</a>
+        </div>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Check if participant data exists
+        const participant = sessionStorage.getItem('participant');
+        if (!participant) {
+            window.location.href = 'consent.html';
+        }
+    </script>
+</body>
+</html>
